@@ -1,5 +1,6 @@
 package com.examples.resource;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 
@@ -27,6 +28,7 @@ public class Page  implements Serializable {
 	@ManyToOne(fetch = FetchType.EAGER, optional = false)
 	// This will create a foreign key book_id in pages table
 	@JoinColumn(name = "book_id", nullable = false)
+	@JsonBackReference
 	private final Book book;
 
 	public Page() {

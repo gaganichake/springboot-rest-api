@@ -1,5 +1,6 @@
 package com.examples.resource;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 
@@ -14,7 +15,7 @@ import java.util.Set;
 public class Book  implements Serializable {
 
 	/**
-	 * 
+	 *
 	 */
 	@Serial
 	private static final long serialVersionUID = 7512453394834301104L;
@@ -24,13 +25,14 @@ public class Book  implements Serializable {
 	private Long id;
 
 	// Transient will make this field non-serializable (non-persistent)
-	@Transient
+//	@Transient
 	private final String author;
-	
+
 	private final String title;
 
 	// Fetch type is Lazy so it does not load all pages when book object is created.
 	@OneToMany(mappedBy = "book", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+	@JsonManagedReference
 	private Set<Page> pages;
 
 	public Book() {

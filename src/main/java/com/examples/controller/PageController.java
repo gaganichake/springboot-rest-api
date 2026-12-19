@@ -12,8 +12,8 @@ public class PageController {
 	@Autowired // Field injection
 	private PageRepository pageRepository;
 
-	@GetMapping("/getAll") // Shortcut
-	public @ResponseBody Iterable<Page> getAllPages() {
+	@GetMapping("/all") // Shortcut
+	public Iterable<Page> getAllPages() {
 		
 		return pageRepository.findAll();
 	}
